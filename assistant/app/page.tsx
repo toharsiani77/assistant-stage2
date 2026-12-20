@@ -160,7 +160,7 @@ function Main() {
     const from = addDays(today, -(period - 1)); const nowIso = new Date().toISOString();
     const rel = ev.filter(e => dOf(e.start_at) >= from && e.start_at <= nowIso);
     const pct = (a: any[]) => (a.length ? Math.round((a.filter(x => x.done).length / a.length) * 100) : null);
-    const rows = [["כללי", rel], ...["workout", "routine", "task", "job"].map(k => [KIND[k][1] + (k === "job" ? " (השלמת עבודות)" : k === "workout" ? "ים" : "ות"), rel.filter(e => e.kind === k)])] as any[];
+    const rows = [["כללי", rel], ...["workout", "routine", "task", "job"].map(k => [({ workout: "אימונים", routine: "שגרות", task: "משימות", job: "עבודה (השלמת עבודות)" } as any)[k], rel.filter(e => e.kind === k)])] as any[];
     const inc = jobs.reduce((s, j) => s + sum(j.job_incomes), 0), exp = jobs.reduce((s, j) => s + sum(j.job_expenses), 0);
     return <>
       <h1>ביצועים</h1>
